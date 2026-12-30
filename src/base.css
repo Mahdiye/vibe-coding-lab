@@ -5,15 +5,16 @@
   font-display: swap;
 }
 :root {
-  --foreground: #202220;
-  --muted-foreground: #515653;
-  --accent: #5325c5;
-  --border: #cdcec7;
-  --feature: #edf1f5;
+  --foreground: #332820;
+  --muted-foreground: #5e5146;
+  --accent: #a1391c;
+  --border: #ded5ca;
+  --feature: #faf3eb;
   --card: #fff;
   --panel-radius: .35rem;
   --page-space: 3rem;
-  background: #fff;
+  --media-surface: #e5e9f1;
+  background: #fffdf9;
   color: var(--foreground);
   font: 100%/1.5 Inter, Arial, sans-serif;
   letter-spacing: -.018em;
@@ -25,7 +26,7 @@ ol { padding: 0; list-style: none; }
 input, button, select { font: inherit; letter-spacing: inherit; color: inherit; }
 button { border: 0; padding: 0; background: none; }
 button:enabled, select, input[type=checkbox], input[type=range] { cursor: pointer; }
-:where(button, a, input, select):focus-visible { outline: 3px solid #2056c9; outline-offset: 2px; }
+:where(button, a, input, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 a { color: inherit; text-underline-offset: .25em; }
 .shell { margin-inline: auto; max-width: 80rem; }
 .home-kicker { margin-bottom: .85rem; font-size: .8125rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }

@@ -1,12 +1,7 @@
-/* Shared by the journal studies and the portfolio embed. */
+/* Keep portfolio navigation separate from the EKB interfaces in the previews. */
 :is(.edition, .journal-lab) {
-  --brand: #6f3bff;
-  --accent: #5c2ecc;
-  --feature: #f4f0ff;
-  --foreground: #111827;
-  --muted-foreground: #475467;
-  --border: #eaecf0;
-  --surface: #f9fafb;
+  --brand: var(--accent);
+  --surface: var(--feature);
   --shadow: 0 2px 4px #231c450a, 0 12px 36px #3120630d;
   color: var(--foreground);
   font-family: Inter, Arial, sans-serif;

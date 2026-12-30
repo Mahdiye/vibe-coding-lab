@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
+  ArrowLeft,
   ListFilter,
   CalendarDays,
   Search,
@@ -97,7 +97,10 @@ function Lab() {
         ? "similarity-check"
         : hash;
   const study = studies.find((s) => s.id === current) ?? studies[0];
-  const next = studies[(studies.indexOf(study) + 1) % studies.length];
+  const index = studies.indexOf(study);
+  const returnToPortfolio = portfolio + "?study=" + study.id + "#vibe-coding";
+  const previous = studies[(index + studies.length - 1) % studies.length];
+  const next = studies[(index + 1) % studies.length];
   useEffect(() => {
     function change() {
       setHash(location.hash.slice(1));
@@ -114,36 +117,17 @@ function Lab() {
   return (
     <div className="edition">
       <header className="mast">
-        <svg
-          className="waves"
-          viewBox="0 0 1440 160"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          {Array.from({ length: 34 }, (_, i) => (
-            <path
-              key={i}
-              d={`M-30 ${74 + i * 3} C250 ${210 - i * 4} 435 ${-190 + i * 11} 720 ${82 + i * 3} S1120 ${-155 + i * 11} 1470 ${54 - i * 3}`}
-            />
-          ))}
-        </svg>
         <div className="mast-inner">
-          <a className="publication" href="#sorting">
-            <BookOpen size={30} aria-hidden="true" />
-            EKB journal studies
-          </a>
-          <a className="byline" href={portfolio}>
-            Mahdieh Hosseini Zadeh <ArrowUpRight size={16} />
-          </a>
-          <a className="github" href={repo}>
-            GitHub <ArrowUpRight size={16} />
-          </a>
+          <a className="byline" href={portfolio}>Mahdieh Hosseini Zadeh</a>
+          <a href={returnToPortfolio}>Portfolio <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a className="github" href={repo}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
         </div>
       </header>
       {archived ? (
         <Archive id={archived.id} />
       ) : (
         <>
+          <div className="lab-title">Vibe Coding Lab <span aria-hidden="true">/</span> Journal studies</div>
           <nav className="contents" aria-label="EKB journal studies">
             {studies.map((s) => (
               <a
@@ -156,6 +140,15 @@ function Lab() {
               </a>
             ))}
           </nav>
+          <nav className="study-pager" aria-label="Browse studies">
+            <a href={"#" + previous.id} rel="prev" aria-label={"Previous study: " + previous.label}>
+              <ArrowLeft size={17} aria-hidden="true" />Previous
+            </a>
+            <span aria-live="polite">Study 0{index + 1} / 0{studies.length}</span>
+            <a href={"#" + next.id} rel="next" aria-label={"Next study: " + next.label}>
+              Next<ArrowRight size={17} aria-hidden="true" />
+            </a>
+          </nav>
           <section
             className="spread"
             data-layout={study.id}
@@ -165,7 +158,7 @@ function Lab() {
             <div className="caption">
               <div className="heading">
                 <span className="folio">
-                  {study.role} · Study 0{studies.indexOf(study) + 1}
+                  {study.role}
                 </span>
                 <h1 id="study-title" aria-live="polite">
                   {study.title}
@@ -196,24 +189,26 @@ function Lab() {
                   )}
                 />
               ) : (
-                <img
-                  src={"./ekb/" + study.id + ".png"}
-                  alt={study.title + " · EKB interface"}
-                />
+                <a href={"./ekb/" + study.id + ".png"} className="study-image" aria-label={"View full-size image of " + study.title}>
+                  <img
+                    src={"./ekb/" + study.id + ".png"}
+                    alt={study.title + " · EKB interface"}
+                  />
+                </a>
               )}
               <p className="demo-note">
                 {study.component} ·{" "}
-                {preview ? "Interactive preview" : "Design preview"}
+                {preview ? "Interactive preview" : "Design preview · Select image to enlarge"}
               </p>
             </div>
           </section>
           <footer className="colophon">
             <p>
-              EKB interface studies · Sample editorial data and local actions.{" "}
+              EKB interface studies · Sample editorial data.{" "}
               <a href="#ai-review">Earlier experiments</a>
             </p>
-            <a className="onward" href={"#" + next.id}>
-              Next · {next.label} <ArrowRight size={17} />
+            <a className="onward" href={returnToPortfolio}>
+              Back to portfolio <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </footer>
         </>
