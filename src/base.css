@@ -7,13 +7,13 @@
 :root {
   --foreground: #202220;
   --muted-foreground: #515653;
-  --accent: #ac351e;
+  --accent: #5325c5;
   --border: #cdcec7;
   --feature: #edf1f5;
   --card: #fff;
   --panel-radius: .35rem;
   --page-space: 3rem;
-  background: #faf9f5;
+  background: #fff;
   color: var(--foreground);
   font: 100%/1.5 Inter, Arial, sans-serif;
   letter-spacing: -.018em;

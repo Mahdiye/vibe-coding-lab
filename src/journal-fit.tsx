@@ -13,7 +13,7 @@ export function JournalFit() {
     .sort((a, b) => a.gaps.length - b.gaps.length);
   const count = results.filter(s => s.gaps.length === 0).length;
   return <section className="proof fit" aria-label="Compare journals">
-    <div className="desk-line"><h2>Journal fit</h2>
+    <div className="desk-line"><h2>Compare Journals</h2>
       <button className="under" onClick={() => {setSubject("Cities");setWords(4500);setOpenOnly(false);setExpanded(null)}}><RotateCcw size={14}/>Reset</button>
     </div>
     <div className="requirements">
@@ -35,7 +35,7 @@ export function JournalFit() {
         </button>
         {open && <div className="scope-note">
           <p>{result.subjects.join(", ")} · Up to {result.limit.toLocaleString("en-US")} words · {result.open ? "Open access" : "Subscription only"}</p>
-          {!!result.gaps.length && <p className="red">{result.gaps.join(" · ")}</p>}
+          {!!result.gaps.length && <p className="warning">{result.gaps.join(" · ")}</p>}
         </div>}
       </div>;
     })}

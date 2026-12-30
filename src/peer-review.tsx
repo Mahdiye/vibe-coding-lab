@@ -7,7 +7,7 @@ export function PeerReview() {
   const [preview, setPreview] = useState(false);
   const panel = useStepFocus(preview);
   return <section className="proof review" aria-label="Reviewer selection" tabIndex={-1} ref={panel}>
-    <div className="desk-line"><h2>{preview ? "Invitation preview" : "Select reviewers"}</h2><span>MS–064</span></div>
+    <div className="desk-line"><h2>{preview ? "Invitation Preview" : "Select Reviewers"}</h2><span>MS–064</span></div>
     <div className="manuscript"><small>Research article · Round 1</small><strong>How street trees cool city blocks</strong></div>
     {preview ? <>
       <p>Two separate drafts for <b>{names.join(" and ")}</b></p>
@@ -23,7 +23,7 @@ export function PeerReview() {
         return <label className="candidate entry" key={person.name}>
           <input type="checkbox" disabled={!!reason || full} checked={checked} onChange={() => setNames(changeSelection(names, person.name))}/>
           <span><strong>{person.name}</strong><small>{person.topic}</small></span>
-          <span className={reason ? "red" : ""}>{reason || person.active + " of " + person.capacity}</span>
+          <span className={reason ? "warning" : ""}>{reason || person.active + " of " + person.capacity}</span>
         </label>;
       })}
       <div className="desk-line actions">
