@@ -1,0 +1,57 @@
+[
+  {
+    "title": "Egyptian Journal of Physics",
+    "code": 288,
+    "baseUrl": "https://ejphysics.nightly.js.notionwave.com/",
+    "coversheet": "https://ejphysics.nightly.js.notionwave.com/new/files/ejphysics/coversheet/cover_en.jpg",
+    "frequency": 1,
+    "publisher": "National Information and Documentation Center (NIDOC), Academy of Scientific Research and Technology (ASRT)",
+    "onlineIssn": "2537-0960",
+    "printIssn": "1110-0214",
+    "subject": "Basic Sciences"
+  },
+  {
+    "title": "SVU-International Journal of Engineering Sciences and Applications",
+    "code": 827,
+    "baseUrl": "https://svusrc.nightly.js.notionwave.com/",
+    "coversheet": "https://svusrc.nightly.js.notionwave.com/new/files/svusrc/coversheet/cover_en.jpg",
+    "frequency": 4,
+    "publisher": "South Valley University, Faculty of Engineering",
+    "onlineIssn": "2735-4571",
+    "printIssn": "2785-9967",
+    "subject": "Engineering Studies"
+  },
+  {
+    "title": "Egyptian Journal of Phycology",
+    "code": 759,
+    "baseUrl": "https://egyjs.nightly.js.notionwave.com/",
+    "coversheet": "https://egyjs.nightly.js.notionwave.com/new/files/egyjs/coversheet/cover_en.jpg",
+    "frequency": 1,
+    "publisher": "The Egyptian Phycological Society",
+    "onlineIssn": "2735-3826",
+    "printIssn": "1110-8649",
+    "subject": "Basic Sciences"
+  },
+  {
+    "title": "Journal of Engineering Science and Military Technologies",
+    "code": 262,
+    "baseUrl": "https://ejmtc.nightly.js.notionwave.com/",
+    "coversheet": "https://ejmtc.nightly.js.notionwave.com/new/files/ejmtc/coversheet/cover_en.jpg",
+    "frequency": 12,
+    "publisher": "The Military Technical College",
+    "onlineIssn": "2357-0946",
+    "printIssn": "2357-0954",
+    "subject": "Engineering Studies"
+  },
+  {
+    "title": "المجلة العلمية لعلوم التربية البدنية والرياضة . المنصورة",
+    "code": 718,
+    "baseUrl": "https://ejsk.nightly.js.notionwave.com/",
+    "coversheet": "https://ejsk.nightly.js.notionwave.com/new/files/ejsk/coversheet/cover_ar.jpg",
+    "frequency": 3,
+    "publisher": "Mansoura University, Faculty of Physical Education",
+    "onlineIssn": "2735-3214",
+    "printIssn": "1687-7292",
+    "subject": "Educational Studies"
+  }
+]

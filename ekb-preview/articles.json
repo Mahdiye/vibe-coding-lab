@@ -1,0 +1,314 @@
+[
+  {
+    "id": 391986,
+    "title": "The Impact of Artificial Intelligence AI in Enhancing Experience Design of Physical Products",
+    "authors": [
+      {
+        "id": 736051,
+        "firstName": "Wolfgang",
+        "middleName": "Waheed",
+        "lastName": "Robinson"
+      },
+      {
+        "id": 845230,
+        "firstName": "Niamh",
+        "middleName": "Abdnaby",
+        "lastName": "Lewis"
+      },
+      {
+        "id": 845202,
+        "firstName": "نور",
+        "middleName": "Mohammed",
+        "lastName": "صديق"
+      }
+    ],
+    "publishYear": 2025,
+    "pageFrom": 11,
+    "pageTo": 30,
+    "journal": {
+      "id": 663,
+      "abbreviation": "IDJ",
+      "baseUrl": "https://idj.nightly.js.notionwave.com/",
+      "title": "International Design Journal"
+    },
+    "doi": "10.21608/idj.2024.334140.1213",
+    "type": {
+      "id": 1217,
+      "name": "Original Article"
+    },
+    "issue": {
+      "id": 47353,
+      "title": "1",
+      "titleNote": "||",
+      "volume": {
+        "id": 47347,
+        "title": "15",
+        "titleNote": ""
+      }
+    },
+    "abstract": "Portfolio summary · How AI can influence the way people interact with physical products, from early design choices to the experience of using them.",
+    "keywords": [
+      {
+        "id": 513910,
+        "name": "Artificial Intelligence AI"
+      },
+      {
+        "id": 554556,
+        "name": "Experience Design XD"
+      },
+      {
+        "id": 554557,
+        "name": "Physical Products"
+      },
+      {
+        "id": 46603,
+        "name": "Product Design"
+      }
+    ],
+    "subjects": []
+  },
+  {
+    "id": 402315,
+    "title": "Applying AI in Interior Design: Enhancing the Users' Sensory Experience Using Psychological Data",
+    "authors": [
+      {
+        "id": 282406,
+        "firstName": "Sam",
+        "middleName": "",
+        "lastName": "Jackson"
+      }
+    ],
+    "publishYear": 2025,
+    "pageFrom": 515,
+    "pageTo": 525,
+    "journal": {
+      "id": 638,
+      "abbreviation": "JDSAA",
+      "baseUrl": "https://jdsaa.nightly.js.notionwave.com/",
+      "title": "Journal of Design Sciences and Applied Arts"
+    },
+    "doi": "10.21608/jdsaa.2024.314008.1424",
+    "type": {
+      "id": 1144,
+      "name": "Original Article"
+    },
+    "issue": {
+      "id": 50282,
+      "title": "1",
+      "titleNote": "||",
+      "volume": {
+        "id": 50281,
+        "title": "6",
+        "titleNote": ""
+      }
+    },
+    "abstract": "Portfolio summary · How designers can use psychological data to explore the relationship between interior spaces and sensory experience.",
+    "keywords": [
+      {
+        "id": 10207,
+        "name": "artificial intelligence"
+      },
+      {
+        "id": 37798,
+        "name": "Interior Design"
+      },
+      {
+        "id": 567925,
+        "name": "Psychological Data"
+      }
+    ],
+    "subjects": []
+  },
+  {
+    "id": 287428,
+    "title": "Artificial intelligence techniques and tools and manifestations of change in the role of product designer",
+    "authors": [
+      {
+        "id": 207042,
+        "firstName": "Andrea",
+        "middleName": "Ahmed",
+        "lastName": "Tran"
+      }
+    ],
+    "publishYear": 2023,
+    "pageFrom": 203,
+    "pageTo": 224,
+    "journal": {
+      "id": 663,
+      "abbreviation": "IDJ",
+      "baseUrl": "https://idj.nightly.js.notionwave.com/",
+      "title": "International Design Journal"
+    },
+    "doi": "10.21608/idj.2023.287428",
+    "type": {
+      "id": 1217,
+      "name": "Original Article"
+    },
+    "issue": {
+      "id": 38887,
+      "title": "2",
+      "titleNote": "||",
+      "volume": {
+        "id": 38413,
+        "title": "13",
+        "titleNote": ""
+      }
+    },
+    "abstract": "Portfolio summary · A look at the changing responsibilities of product designers as AI tools enter the design process.",
+    "keywords": [
+      {
+        "id": 46603,
+        "name": "Product Design"
+      },
+      {
+        "id": 39666,
+        "name": "Design Process"
+      },
+      {
+        "id": 403652,
+        "name": "Artificial Inelegance"
+      },
+      {
+        "id": 60893,
+        "name": "Computer Vision"
+      },
+      {
+        "id": 83417,
+        "name": "Algorithms"
+      },
+      {
+        "id": 403653,
+        "name": "Ideation & Innovation"
+      }
+    ],
+    "subjects": []
+  },
+  {
+    "id": 404588,
+    "title": "ASSESSMENT OF THE CURRENT STATE OF AI-AIDED DESIGN IN ARCHITECTURE CASE STUDY: DESIGN OF A RESIDENTIAL BUILDING IN RIYADH CITY",
+    "authors": [
+      {
+        "id": 857604,
+        "firstName": "Jay",
+        "middleName": "",
+        "lastName": "Reed"
+      },
+      {
+        "id": 652003,
+        "firstName": "Zoe",
+        "middleName": "",
+        "lastName": "Jackson"
+      }
+    ],
+    "publishYear": 2025,
+    "pageFrom": 259,
+    "pageTo": 314,
+    "journal": {
+      "id": 397,
+      "abbreviation": "AUEJ",
+      "baseUrl": "https://auej.nightly.js.notionwave.com/",
+      "title": "Journal of Al-Azhar University Engineering Sector"
+    },
+    "doi": "10.21608/auej.2024.293082.1671",
+    "type": {
+      "id": 706,
+      "name": "Original Article"
+    },
+    "issue": {
+      "id": 53014,
+      "title": "74",
+      "titleNote": "",
+      "volume": {
+        "id": 53013,
+        "title": "20",
+        "titleNote": ""
+      }
+    },
+    "abstract": "Portfolio summary · A residential design case study examines how architectural teams use AI-assisted design tools.",
+    "keywords": [
+      {
+        "id": 571182,
+        "name": "AI-aided design"
+      },
+      {
+        "id": 571183,
+        "name": "spatial layouts"
+      },
+      {
+        "id": 289037,
+        "name": "Façade Design"
+      },
+      {
+        "id": 571184,
+        "name": "Iterative design process"
+      },
+      {
+        "id": 571185,
+        "name": "Augmented Intelligence"
+      }
+    ],
+    "subjects": [
+      {
+        "id": 4031,
+        "name": "Architecture and Urban Design."
+      }
+    ]
+  },
+  {
+    "id": 291906,
+    "title": "Architectural Design in The Light of AI Concepts and Applications",
+    "authors": [
+      {
+        "id": 663767,
+        "firstName": "Ruby",
+        "middleName": "AbdelWahab",
+        "lastName": "Miller"
+      }
+    ],
+    "publishYear": 2023,
+    "pageFrom": 628,
+    "pageTo": 646,
+    "journal": {
+      "id": 1033,
+      "abbreviation": "MSAENG",
+      "baseUrl": "https://msaeng.nightly.js.notionwave.com/",
+      "title": "MSA Engineering Journal"
+    },
+    "doi": "10.21608/msaeng.2023.291906",
+    "type": {
+      "id": 2183,
+      "name": "Original Article"
+    },
+    "issue": {
+      "id": 40382,
+      "title": "2",
+      "titleNote": "Special issue for Artificial Intelligence & Sustainable Engineering",
+      "volume": {
+        "id": 40053,
+        "title": "2",
+        "titleNote": ""
+      }
+    },
+    "abstract": "Portfolio summary · The paper explores how AI tools influence architectural design decisions.",
+    "keywords": [
+      {
+        "id": 409638,
+        "name": "Computational facilities"
+      },
+      {
+        "id": 409639,
+        "name": "Architectural software"
+      },
+      {
+        "id": 10207,
+        "name": "artificial intelligence"
+      }
+    ],
+    "subjects": [
+      {
+        "id": 6444,
+        "name": "Architecture Engineering"
+      }
+    ]
+  }
+]
