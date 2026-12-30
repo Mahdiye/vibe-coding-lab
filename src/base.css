@@ -1,0 +1,43 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --foreground: #17231d;
+  --muted-foreground: #49564d;
+  --accent: #285643;
+  --border: #ccd4c9;
+  --feature: #edf2e8;
+  --card: #fff;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --panel-radius: 1.25rem;
+  --page-space: clamp(1.5rem, 5vh, 4rem);
+  background: #f8f8f4;
+  color: var(--foreground);
+  font: 100%/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body, h1, p, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+button { border: 0; padding: 0; background: none; font: inherit; color: inherit; }
+:where(button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent); text-underline-offset: .25em; }
+.shell { margin-inline: auto; width: 100%; max-width: 80rem; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+header { border-bottom: 1px solid var(--border); }
+header .shell { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; justify-content: space-between; padding-block: .65rem; font-size: .88rem; }
+header a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+header a:first-child { color: inherit; font-weight: 680; letter-spacing: -.02em; text-decoration: none; }
+main { display: grid; align-items: center; min-height: calc(100svh - 4.125rem); }
+.home-kicker { margin-bottom: .85rem; font-size: .8125rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 23rem) {
+  header a { min-height: 2rem; }
+  header .shell { gap: 0 .6rem; font-size: .8rem; }
+}
