@@ -1,34 +1,30 @@
-# Vibe Coding Lab
+# Journal studies
 
-I’m Mahdieh Hosseini Zadeh, a product designer. I use AI-assisted coding to try out interaction ideas and check details that are hard to judge in a static design.
+[![Journal studies by Mahdieh Hosseini Zadeh. Four fictional journal covers.](public/lab.png)](https://mahdiye.github.io/vibe-coding-lab/)
 
-[![Five working prototypes, from mobile sorting to cinema seating](public/lab.png)](https://mahdiye.github.io/vibe-coding-lab/)
+I’m Mahdieh Hosseini Zadeh, a product designer. My work on journal administration, discovery and research tools informed these five interactive studies. I built them for this portfolio with fictional publications, people and records.
 
-The first demo recreates a single interaction from my product work. The other four are original portfolio concepts. All five use fictional data, run in the browser and reset on reload.
+[Open the lab](https://mahdiye.github.io/vibe-coding-lab/) · [Watch mobile sorting](https://mahdiye.github.io/vibe-coding-lab/mobile-sorting.mp4) · [View my portfolio](https://mahdiye.github.io/Mahdiye/)
 
-| Try the prototype | A decision you can test | Source |
+| Study | Try it | React component |
 | --- | --- | --- |
-| [Mobile sorting](https://mahdiye.github.io/vibe-coding-lab/#sorting) | Sort by ID. Does #9 come before #103, and can you still see the order after the menu closes? | [Reading list](src/mobile-sort-demo.tsx) |
-| [AI review](https://mahdiye.github.io/vibe-coding-lab/#ai-review) | Compare the closing time with the gallery brief. Can you approve the draft before fixing it? | [Review flow](src/ai-review.tsx) |
-| [Team access](https://mahdiye.github.io/vibe-coding-lab/#team-access) | Select three people, change two roles and undo the update. Who keeps their original access? | [Bulk actions](src/team-access.tsx) |
-| [Color contrast](https://mahdiye.github.io/vibe-coding-lab/#contrast) | Keep the button fill, improve the label contrast and copy the CSS. | [Token editor](src/contrast.tsx) |
-| [Cinema seats](https://mahdiye.github.io/vibe-coding-lab/#cinema) | Ask for four seats together. What happens when every seating block stops at three? | [Seat picker](src/cinema.tsx) |
+| [01 · Mobile sorting](https://mahdiye.github.io/vibe-coding-lab/#sorting) | Sort by journal ID. Does #9 appear above #103? Close the menu and check what tells you how the list is sorted. | [Journal list](src/mobile-sort-demo.tsx) |
+| [02 · Issue tracker](https://mahdiye.github.io/vibe-coding-lab/#publication-tracker) | Show overdue journals. Both titles are enabled. Open a row to check the dates behind the delay. | [Issue schedule](src/publication-tracker.tsx) |
+| [03 · Article search](https://mahdiye.github.io/vibe-coding-lab/#article-search) | Search for “shade” and see why a paper without that word in its title appears. Open the abstract and save it. | [Article finder](src/article-search.tsx) |
+| [04 · Peer review](https://mahdiye.github.io/vibe-coding-lab/#peer-review) | Find two reviewers, check who is unavailable and change the selection after previewing the invitations. | [Reviewer selection](src/peer-review.tsx) |
+| [05 · Journal fit](https://mahdiye.github.io/vibe-coding-lab/#journal-fit) | Change the word count and open access requirement. Inspect the reasons a journal falls off the shortlist. | [Journal comparison](src/journal-fit.tsx) |
 
-## What I wanted to test
+## Design decisions
 
-**Mobile sorting.** Column headers disappear when a table becomes a list. I kept the field and direction on the button, with different labels for dates, titles and IDs. [Watch the 18-second walkthrough](https://mahdiye.github.io/vibe-coding-lab/mobile-sorting.mp4).
+**A journal can be enabled and late.** In my [administration work](https://mahdiye.github.io/Mahdiye/work/ekb-super-admin/) I separated access from publication timing. In the prototype the report date stays fixed at 15 August 2026, so a delay is reproducible. A due date counts as late only after that day.
 
-**AI review.** A plausible draft can still get a detail wrong. The reviewer sees each claim alongside the source, can undo a correction and makes the final approval decision. This uses a fixed draft and an exact comparison against a fictional brief. It does not call an AI service.
+**Readers need context before they leave a list.** My [journal discovery work](https://mahdiye.github.io/Mahdiye/work/ekb-discovery/) and research search work informed the article finder. It searches titles, author names and abstracts. The saved list keeps the current query, and bookmarks last until you leave the study.
 
-**Team access.** The selection count and change count answer different questions. I used a single change plan for both the preview and the update, excluding the owner and anyone who already has the chosen role. Undo restores the previous team.
-
-**Color contrast.** A fill and a text color are separate tokens. The tool compares the unrounded ratio with the [WCAG AA threshold for normal text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and offers the stronger of black and white. This check only covers the two opaque sRGB colors in the preview.
-
-**Cinema seats.** An aisle can separate seats with consecutive numbers. Suggestions stay within one row and seating block. If the group won’t fit, people can choose separate seats and review the price before leaving the demo. No reservation is made.
+**Editors and authors need to see the rules.** My [editorial work](https://mahdiye.github.io/Mahdiye/work/ekb-editorial/) covered reviewer management. In this concept, a conflict or full workload keeps a reviewer visible but unavailable. Invitations are previews only. Journal fit uses three explicit criteria and makes no prediction about acceptance.
 
 ## How I used AI
 
-I used Codex to build these React and TypeScript prototypes, turn the interaction rules into tests and check the flows at desktop and phone widths. The [sorting rules](src/sort.ts) and [concept logic](src/experiments.ts) are separate from the UI so you can check the decisions directly.
+I used Codex to translate the interaction ideas into React and TypeScript, build the fictional collection and test edge cases. The examples run in the browser without an AI service. The cover designs use [SVG](src/journal-cover.tsx) and [Inter](public/fonts/Inter-LICENSE.txt).
 
 ## Run locally
 
@@ -39,6 +35,8 @@ npm ci
 npm run dev
 ```
 
-Run `npm test` for the [six sort orders](tests/sort.test.mjs) and [ten concept checks](tests/concepts.test.mjs). Run `npm run build` to type-check and build the site. [GitHub Actions](https://github.com/Mahdiye/vibe-coding-lab/actions) runs both checks before publishing.
+Run `npm test` for the [six sorting checks](tests/sort.test.mjs), [eight publishing checks](tests/publishing.test.mjs) and [ten earlier concept checks](tests/concepts.test.mjs). Run `npm run build` to type-check and build. [GitHub Actions](https://github.com/Mahdiye/vibe-coding-lab/actions) runs both before deployment.
 
-[View my design portfolio](https://mahdiye.github.io/Mahdiye/)
+## Earlier experiments
+
+[AI review](https://mahdiye.github.io/vibe-coding-lab/#ai-review) · [Team access](https://mahdiye.github.io/vibe-coding-lab/#team-access) · [Color contrast](https://mahdiye.github.io/vibe-coding-lab/#contrast) · [Cinema seats](https://mahdiye.github.io/vibe-coding-lab/#cinema)

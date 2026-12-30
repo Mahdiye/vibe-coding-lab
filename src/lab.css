@@ -1,3 +1,44 @@
+.sort-demo {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: var(--page-space);
+  scroll-margin-top: 1rem;
+}
+.sort-demo__copy { max-width: 31rem; }
+.sort-demo__copy .home-kicker { color: var(--accent); }
+.sort-demo__copy h1 {
+  font: 620 clamp(2.3rem, 4vw, 3.5rem)/1.06 Inter, sans-serif;
+  letter-spacing: -0.03em;
+}
+.sort-demo__copy em { font-style: normal; display: block; color: var(--accent); }
+.sort-demo__copy p + p, .sort-demo__copy h1 + p {
+  margin-top: 1rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.sort-demo__copy p.sort-demo__tip {
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--foreground);
+  font-weight: 620;
+}
+.sort-demo__note { font-size: .875rem; }
+.sort-demo__stage {
+  display: grid;
+  justify-items: center;
+  padding: clamp(1.25rem, 4vw, 3.5rem) clamp(.6rem, 2vw, 1.5rem);
+  border-radius: var(--panel-radius);
+  background: radial-gradient(#a8c0ab 0.7px, transparent 0.9px) 50% 50% / 14px 14px, #dae7d9;
+}
+@media (min-width: 48rem) {
+  .sort-demo { grid-template-columns: 1fr 1.15fr; }
+  .sort-demo__copy { padding-left: clamp(0rem, 2vw, 2rem); }
+}
+
+.sort-trigger:hover { background: #183d2f; }
+.demo-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .5rem; font-size: .9rem; font-weight: 600; }
+.demo-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 main { display: block; }
 .lab-nav {
   display: flex;
@@ -85,7 +126,7 @@ main { display: block; }
   color: #312251;
 }
 .show-poster div { padding: 1rem 0 1rem 1rem; font-size: .78rem; }
-.show-poster strong { display: block; font: 400 clamp(1.7rem, 3vw, 2.25rem)/1.12 var(--font-display); }
+.show-poster strong { display: block; font: 400 clamp(1.7rem, 3vw, 1.8rem)/1.12 Inter, sans-serif; }
 .show-poster svg { width: 39%; align-self: end; }
 .claims { margin: .8rem 0; }
 .claims button { min-height: 2.85rem; width: 100%; border-radius: .6rem; padding: .4rem .65rem; text-align: left; }
@@ -165,7 +206,7 @@ main { display: block; }
 .cinema [role=status] p:not(:empty) { margin-bottom: .65rem; }
 .cinema .muted { color: #e2d9ef; margin: 1rem 0; }
 .ticket { margin-top: .5rem; padding: 1.25rem; border-radius: .9rem; background: #fff3de; color: #251e34; }
-.ticket h3 { display: block; font: 2.5rem/1 var(--font-display); }
+.ticket h3 { display: block; font: 2rem/1 Inter, sans-serif; }
 .ticket .line:last-child { border-top: 1px dashed #8a6442; }
 
 @media (max-width: 53rem) {

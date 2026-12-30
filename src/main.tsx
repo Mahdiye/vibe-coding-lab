@@ -1,96 +1,110 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
-import { Armchair, ArrowDownWideNarrow, Palette, Sparkles, Users } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowDownRight } from "lucide-react";
 import "./base.css";
-import { MobileSortDemo } from "./mobile-sort-demo";
-import { AIReview } from "./ai-review";
-import { TeamAccess } from "./team-access";
-import { Contrast } from "./contrast";
-import { Cinema } from "./cinema";
 import "./lab.css";
+import { Archive, archive } from "./archive";
+import { MobileSortDemo } from "./mobile-sort-demo";
+import { PublicationTracker } from "./publication-tracker";
+import { ArticleSearch } from "./article-search";
+import { PeerReview } from "./peer-review";
+import { JournalFit } from "./journal-fit";
+import "./studies.css";
 
-const concepts = [
+const studies = [
   {
-    id: "ai-review", label: "AI review", Icon: Sparkles, Demo: AIReview, area: "AI interaction",
-    title: "Can I trust", emphasis: "this draft?",
-    problem: "A gallery guide sounds convincing, but one wrong closing time could cost a visitor the whole trip.",
-    decision: "I paired each claim with the original brief. Approval stays locked until the hours match, and a person makes the final decision.",
-    task: "Check the hours, correct the draft and approve the guide.",
-    note: "This uses a fictional draft and a fixed brief. The comparison runs locally without a live AI model.",
+    id: "sorting", label: "Mobile sorting", title: "Sorting journals on a phone", role: "Reader",
+    Demo: MobileSortDemo, file: "mobile-sort-demo",
+    reason: "On a phone, the table headers disappear. I kept the field and direction on the sort button so readers can still tell why a journal comes first.",
+    task: "Sort by ID, low to high. Look for #9 above #103.",
   },
   {
-    id: "team-access", label: "Team access", Icon: Users, Demo: TeamAccess, area: "Enterprise workflows",
-    title: "Who gets", emphasis: "editing access?",
-    problem: "Selecting three people doesn’t always mean changing three roles. One person might already have access.",
-    decision: "I separated the selection count from the change count. The preview names everyone affected, protects the owner and lets you undo the last update.",
-    task: "Select all eligible members. Review the two changes, apply them and undo.",
-    note: "The team is fictional. Changes last only while this example is open.",
+    id: "publication-tracker", label: "Issue tracker", title: "Which issues are late?", role: "Administrator",
+    Demo: PublicationTracker, file: "publication-tracker",
+    reason: "A journal can be open to readers and behind schedule. I separated access from timing and kept the issue dates one click away.",
+    task: "Show overdue journals. Open Woodland Review to check its next due date.",
   },
   {
-    id: "contrast", label: "Color contrast", Icon: Palette, Demo: Contrast, area: "Design systems",
-    title: "Can you read", emphasis: "the label?",
-    problem: "A brand color can work well on a poster and still make a small button label hard to read.",
-    decision: "I kept the fill and text as separate design tokens. You can test either one, then choose the stronger of black or white for the label without changing the fill.",
-    task: "Optimize the text color, try a different fill and copy the CSS.",
-    note: "The check covers opaque sRGB text against its fill. Normal text needs at least 4.5:1 for WCAG AA.",
+    id: "article-search", label: "Article search", title: "A shortlist of papers", role: "Researcher",
+    Demo: ArticleSearch, file: "article-search",
+    reason: "A title rarely tells the whole story. I put the abstract inside each result so researchers can check relevance without losing their place.",
+    task: "Search for “shade”. Read an abstract, bookmark a paper and open Saved.",
   },
   {
-    id: "cinema", label: "Cinema seats", Icon: Armchair, Demo: Cinema, area: "Booking flows",
-    title: "Can we sit", emphasis: "together?",
-    problem: "Two seats can have consecutive numbers and still be on opposite sides of the aisle.",
-    decision: "I made suggestions respect the aisle and start near the middle. When a group won’t fit, people can still choose separate seats and see the full price.",
-    task: "Find three seats together. Then try four and choose seats manually.",
-    note: "The cinema and prices are fictional. You can review a selection without making a reservation.",
+    id: "peer-review", label: "Peer review", title: "Choosing two reviewers", role: "Editor",
+    Demo: PeerReview, file: "peer-review",
+    reason: "Expertise is only one part of the decision. I kept workload and conflicts visible so editors can see why someone is unavailable.",
+    task: "Choose two reviewers. Preview their invitations, then swap one reviewer.",
+  },
+  {
+    id: "journal-fit", label: "Journal fit", title: "Where could I submit?", role: "Author",
+    Demo: JournalFit, file: "journal-fit",
+    reason: "I wanted authors to see which requirement rules a journal out. The comparison uses scope, word limits and access, without predicting acceptance.",
+    task: "Require open access and raise the length to 6,000 words. Open a journal to see what changed.",
   },
 ];
 
-const menu = [{id:"sorting", label:"Mobile sorting", Icon: ArrowDownWideNarrow}, ...concepts];
+const repo = "https://github.com/Mahdiye/vibe-coding-lab";
 
 function Lab() {
   const [hash, setHash] = useState(location.hash.slice(1));
-  const concept = concepts.find(item => item.id === hash);
-  const current = concept?.id ?? "sorting";
+  const archived = archive.find(a => a.id === hash);
+  const study = studies.find(s => s.id === hash) ?? studies[0];
+  const next = studies[(studies.indexOf(study) + 1) % studies.length];
   useEffect(() => {
-    const navigate = () => {
+    function change() {
       setHash(location.hash.slice(1));
       window.scrollTo(0, 0);
-    };
-    window.addEventListener("hashchange", navigate);
-    return () => window.removeEventListener("hashchange", navigate);
+    }
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
   }, []);
   useEffect(() => {
-    const title = concept ? concept.title + " " + concept.emphasis : "Sorting on a small screen";
-    document.title = title + " | Mahdieh Hosseini Zadeh";
-  }, [concept]);
-  return <>
-    <nav className="shell lab-nav" aria-label="Interactive examples">
-      {menu.map(({id, label, Icon}) => <a key={id} href={"#" + id} aria-current={current === id ? "page" : undefined}>
-        <Icon size={17} aria-hidden="true" />{label}
-      </a>)}
-    </nav>
-    <div aria-live="polite" className="sr-only">{menu.find(m => m.id === current)?.label} example</div>
-    {!concept ? <MobileSortDemo /> :
-      <section className="shell sort-demo concept" data-demo={current} aria-labelledby="demo-title">
-        <div className="sort-demo__copy">
-          <div className="intro">
-            <p className="home-kicker">{concept.area} · Concept</p>
-            <h1 id="demo-title">{concept.title} <em>{concept.emphasis}</em></h1>
+    document.title = (archived?.label ?? study.label) + " · Mahdieh Hosseini Zadeh";
+  }, [archived, study]);
+
+  return <div className="edition">
+    <header className="mast">
+      <a className="publication" href="#sorting">
+        <svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true">
+          <path d="M1 5 18 1v27L1 32z" fill="#202220"/>
+          <path d="M8 5 25 1v27L8 32z" fill="#faf9f5"/>
+          <path d="M11 6 28 2v26l-17 4z" fill="#dc472a"/>
+          <path d="M15 11 24 9M15 15l9-2M15 19l6-1.4" stroke="#fff" strokeWidth="1.4"/>
+        </svg>
+        Journal studies
+      </a>
+      <a className="byline" href="https://mahdiye.github.io/Mahdiye/">Mahdieh Hosseini Zadeh <ArrowUpRight size={15}/></a>
+      <a className="github" href={repo}>GitHub <ArrowUpRight size={15}/></a>
+    </header>
+    {archived ? <Archive id={archived.id}/> : <>
+      <nav className="contents" aria-label="Journal prototypes">
+        {studies.map((s, i) => <a key={s.id} href={"#" + s.id} aria-current={study === s ? "page" : undefined}>
+          <span>0{i+1}</span>{s.label}
+        </a>)}
+      </nav>
+      <section className="spread" key={study.id} aria-labelledby="study-title">
+        <div className="caption">
+          <div className="heading">
+            <span className="folio">Study 0{studies.indexOf(study)+1} / {study.role}</span>
+            <h1 id="study-title" aria-live="polite">{study.title}</h1>
           </div>
-          <div className="reason">
-            <p>{concept.problem}</p>
-            <p>{concept.decision}</p>
-          </div>
-          <p className="sort-demo__tip">{concept.task}</p>
-          <p className="sort-demo__note">{concept.note}</p>
-          <div className="demo-links">
-            <a href={"https://github.com/Mahdiye/vibe-coding-lab/blob/main/src/" + current + ".tsx"}>View source</a>
-            <a href="https://github.com/Mahdiye/vibe-coding-lab/blob/main/tests/concepts.test.mjs">See tests</a>
-            {current === "contrast" && <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG guidance</a>}
+          <p className="reasoning">{study.reason}</p>
+          <div className="prompt"><ArrowDownRight size={22} aria-hidden="true"/><p>{study.task}</p></div>
+          <div className="references">
+            <a href={repo + "/blob/main/src/" + study.file + ".tsx"}>Source code</a>
+            <a href={repo + "/blob/main/tests/" + (study.id === "sorting" ? "sort" : "publishing") + ".test.mjs"}>Tests</a>
+            {study.id === "sorting" && <a href="./mobile-sorting.mp4">Watch demo</a>}
           </div>
         </div>
-        <div className="sort-demo__stage"><concept.Demo /></div>
-      </section>}
-  </>;
+        <div className="specimen" data-study={study.id}><study.Demo /></div>
+      </section>
+      <footer className="colophon">
+        <p>Five studies with fictional data. <a href="#ai-review">Earlier experiments</a></p>
+        <a className="onward" href={"#" + next.id}>Next · {next.label} <ArrowRight size={17}/></a>
+      </footer>
+    </>}
+  </div>;
 }
 
 createRoot(document.getElementById("root")!).render(<Lab />);
